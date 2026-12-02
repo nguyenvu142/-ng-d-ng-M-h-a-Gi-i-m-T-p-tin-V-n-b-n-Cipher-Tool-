@@ -2,20 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "test_common.h"
-
-/* run_tests chay chuong trinh cua nhom nhu mot nguoi dung: ghi san cac cau tra loi cua
-   menu vao tep ans.tmp roi chay "cipher < ans.tmp". Repo hien co HAI menu khac nhau:
-
-   1) Menu cua Huy (mac dinh): Caesar va Vigenere, hoi them che do byte/chu cai.
-      Dich cipher: xem tests/readme.md hoac chay_test.bat / chay_test.sh.
-      Dich run_tests:   gcc -Wall -Wextra -std=c11 -pedantic tests\run_tests.c -o run_tests
-
-   2) Menu cua Vu (src/main.c): Caesar, Vigenere, XOR; tac vu 1=ma hoa, 0=giai ma;
-      khong hoi che do byte/chu cai; khoa nhap theo dong nen test duoc khoa rong.
-      Dich run_tests:   gcc -Wall -Wextra -std=c11 -pedantic -DMENU_VU tests\run_tests.c -o run_tests_vu
-
-   Windows: CIPHER_CMD mac dinh ".\\cipher.exe". Ubuntu/WSL: dich them -DCIPHER_CMD='"./cipher"'
-   Ten chuong trinh khac: -DCIPHER_CMD='".\\cipher_tool.exe"' */
 #ifndef CIPHER_CMD
 #define CIPHER_CMD ".\\cipher.exe"
 #endif
@@ -61,8 +47,6 @@ static void ghi_ket_qua(ThongKe *tk, const char *nhom, const char *ten,
 }
 
 /* Chay chuong trinh cua nhom: tra loi lan luot cac cau hoi cua menu, cuoi cung "0" de thoat.
-   Menu Huy: thuat toan, che do, tac vu (1/2), tep vao, tep ra, khoa.
-   Menu Vu : thuat toan, tac vu (1=ma hoa, 0=giai ma), tep vao, tep ra, khoa.
    Tra ve ma thoat cua chuong trinh (0 = tot). */
 static int chay_cipher(AlgoType algo, int che_do, OpMode tac_vu,
                        const char *tep_vao, const char *tep_ra,
@@ -70,7 +54,7 @@ static int chay_cipher(AlgoType algo, int che_do, OpMode tac_vu,
     char lenh[600];
     FILE *tra_loi = fopen(TEP_TRA_LOI, "w");
 
-    (void)che_do;                      /* menu Vu khong co cau hoi che do */
+    (void)che_do;                    
     if (tra_loi == NULL) {
         return ERR_FILE_OPEN;
     }
@@ -303,7 +287,7 @@ static int thu_sai_khoa(void) {
 }
 
 /* Phan 1: ma tran thuat toan x che do x tep, ma hoa roi giai ma.
-   Menu Huy: Caesar, Vigenere x (byte, chu cai). Menu Vu: Caesar, Vigenere, XOR (khong co che do). */
+   
 static void chay_ma_tran(ThongKe *tk) {
     const AlgoType algo[3] = {ALGO_CAESAR, ALGO_VIGENERE, ALGO_XOR};
     const char *khoa[3] = {"3", "KHOA", "Khoa123"};   /* Vigenere cua Huy chi nhan A-Z */
